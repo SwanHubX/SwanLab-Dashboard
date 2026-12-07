@@ -4,7 +4,7 @@
     :class="{ 'cursor-pointer': !disabled }"
     @click="!disabled && $emit('update:checked', !checked)"
   >
-    <input type="checkbox" :checked="checked && !disabled" :disabled="disabled" />
+    <input type="checkbox" :checked="checked && !disabled" :disabled="disabled">
     <span class="select-none truncate">{{ label }}</span>
   </div>
 </template>

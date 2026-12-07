@@ -1,0 +1,168 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.cjs",
+      "**/*.ts",
+      "**/*.vue",
+      "**/*.json",
+      "**/*.jsonc",
+      "**/*.css",
+      "**/*.scss",
+      "**/*.html",
+      "!**/node_modules/**",
+      "!dist/**",
+      "!swanboard/**",
+      "!vue/src/assets/**",
+      "!pnpm-lock.yaml",
+      "!**/*.json5"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "trailingCommas": "none",
+      "bracketSpacing": true
+    },
+    "globals": [
+      "Component",
+      "ComponentPublicInstance",
+      "ComputedRef",
+      "DirectiveBinding",
+      "EffectScope",
+      "ExtractDefaultPropTypes",
+      "ExtractPropTypes",
+      "ExtractPublicPropTypes",
+      "InjectionKey",
+      "MaybeRef",
+      "MaybeRefOrGetter",
+      "PropType",
+      "Ref",
+      "ShallowRef",
+      "Slot",
+      "Slots",
+      "VNode",
+      "WritableComputedRef",
+      "computed",
+      "createApp",
+      "customRef",
+      "defineAsyncComponent",
+      "defineComponent",
+      "effectScope",
+      "getCurrentInstance",
+      "getCurrentScope",
+      "getCurrentWatcher",
+      "h",
+      "inject",
+      "isProxy",
+      "isReactive",
+      "isReadonly",
+      "isRef",
+      "isShallow",
+      "markRaw",
+      "nextTick",
+      "onActivated",
+      "onBeforeMount",
+      "onBeforeRouteLeave",
+      "onBeforeRouteUpdate",
+      "onBeforeUnmount",
+      "onBeforeUpdate",
+      "onDeactivated",
+      "onErrorCaptured",
+      "onMounted",
+      "onRenderTracked",
+      "onRenderTriggered",
+      "onScopeDispose",
+      "onServerPrefetch",
+      "onUnmounted",
+      "onUpdated",
+      "onWatcherCleanup",
+      "provide",
+      "reactive",
+      "readonly",
+      "ref",
+      "resolveComponent",
+      "shallowReactive",
+      "shallowReadonly",
+      "shallowRef",
+      "toRaw",
+      "toRef",
+      "toRefs",
+      "toValue",
+      "triggerRef",
+      "unref",
+      "useAttrs",
+      "useCssModule",
+      "useCssVars",
+      "useId",
+      "useLink",
+      "useModel",
+      "useRoute",
+      "useRouter",
+      "useSlots",
+      "useTemplateRef",
+      "watch",
+      "watchEffect",
+      "watchPostEffect",
+      "watchSyncEffect"
+    ]
+  },
+  "json": {
+    "formatter": {
+      "trailingCommas": "none"
+    }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "a11y": {
+        "preset": "none"
+      },
+      "suspicious": {
+        "noDoubleEquals": "off",
+        "noAssignInExpressions": "off",
+        "useIterableCallbackReturn": "off",
+        "noShadowRestrictedNames": "off",
+        "noDuplicateSelectorsKeyframeBlock": "off"
+      },
+      "correctness": {
+        "noInvalidUseBeforeDeclaration": "off",
+        "noInvalidPositionAtImportRule": "off"
+      },
+      "preset": "recommended"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

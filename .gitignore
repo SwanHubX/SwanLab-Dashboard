@@ -1,12 +1,10 @@
 # frontend
 node_modules
 package-lock.json
-pnpm-lock.yaml
 vue/components.d.ts
 vue/auto-imports.d.ts
 swanlog/
 swanlog.bak/
-.eslintrc-auto-import.json
 dist/
 
 # test
@@ -17,13 +15,15 @@ tutils/package.mock.json
 # playground
 playground/
 
-# Jetbrains
+# Jetbrains / editors
 .idea/
+.vscode/
 .DS_Store
 
 # python
 __pycache__
 .pytest_cache/
+.venv/
 
 # test-integration-ultralytics
 yolov8n-cls.pt
@@ -36,3 +36,6 @@ runs/
 LightningTest/
 
 swanboard/template
+
+# codegraph
+.codegraph/

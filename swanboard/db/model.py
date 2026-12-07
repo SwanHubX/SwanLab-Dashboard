@@ -7,10 +7,11 @@ r"""
 @Description:
     在此处定义基础模型类
 """
+
+import json
+
 from peewee import Model, OperationalError
 from playhouse.shortcuts import model_to_dict
-from .error import NotExistedError
-import json
 
 from ..utils import create_time
 
@@ -58,7 +59,7 @@ class SwanModel(Model):
             return {}
         try:
             return json.loads(json_str)
-        except:
+        except Exception:
             raise TypeError
 
     @staticmethod
@@ -89,11 +90,11 @@ class SwanModel(Model):
                     return ""
                 json.loads(dict)
                 return dict
-            except:
+            except Exception:
                 raise TypeError
         try:
             return json.dumps(dict)
-        except:
+        except Exception:
             raise TypeError
 
     def save(self, *args, **kwargs):

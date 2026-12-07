@@ -7,8 +7,10 @@ r"""
 @Description:
     图表相关函数
 """
-from ..db import Chart, Display, Namespace
+
 from typing import List, Union
+
+from ..db import Chart, Display, Namespace
 
 
 def get_exp_charts(id: int):

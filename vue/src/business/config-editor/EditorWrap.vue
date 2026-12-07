@@ -13,7 +13,7 @@
         :maxlength="max_name_len"
         pattern="^(?!\s+$).*$"
         required
-      />
+      >
       <!-- 数量限制 -->
       <p
         class="absolute bottom-[-20px] text-xs right-0"

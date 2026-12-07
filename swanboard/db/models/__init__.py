@@ -7,10 +7,11 @@ r"""
 @Description:
     在此处自定义模型类，继承自SwanModel
 """
+
 from .charts import Chart
 from .displays import Display
 from .experiments import Experiment
 from .namespaces import Namespace
 from .projects import Project
-from .tags import Tag
 from .sources import Source
+from .tags import Tag

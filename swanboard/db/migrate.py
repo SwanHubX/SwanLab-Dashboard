@@ -7,10 +7,13 @@ r"""
 @Description:
     可能需要对之前的版本进行兼容
 """
-from peewee import CharField
-from playhouse.migrate import migrate, SqliteMigrator
-from swanboard.db import Tag
+
 from urllib.parse import quote
+
+from peewee import CharField
+from playhouse.migrate import SqliteMigrator, migrate
+
+from swanboard.db import Tag
 
 
 def compat_tag_key(db):

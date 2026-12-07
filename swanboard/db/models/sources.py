@@ -7,11 +7,13 @@ r"""
 @Description:
     中间表，多chart多tag
 """
-from .tags import Tag
-from .charts import Chart
+
+from peewee import CharField, DatabaseProxy, ForeignKeyField, IntegerField, IntegrityError, TextField, fn
+
+from ..error import ExistedError, ForeignChartNotExistedError, ForeignTagNotExistedError
 from ..model import SwanModel
-from peewee import CharField, IntegerField, ForeignKeyField, TextField, IntegrityError, DatabaseProxy, fn
-from ..error import ExistedError, ForeignTagNotExistedError, ForeignChartNotExistedError
+from .charts import Chart
+from .tags import Tag
 
 
 class Source(SwanModel):

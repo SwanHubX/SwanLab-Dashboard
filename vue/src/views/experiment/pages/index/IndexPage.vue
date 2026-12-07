@@ -1,6 +1,6 @@
 <template>
   <ExperimentHeader />
-  <hr />
+  <hr>
   <ExperimentConfig />
 </template>
 

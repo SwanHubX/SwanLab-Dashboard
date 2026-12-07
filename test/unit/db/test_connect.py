@@ -8,10 +8,11 @@ r"""
     测试数据库连接函数
 """
 
-from swanboard.db import connect, tables
-from tutils import create_test_dir
 import os
 import shutil
+
+from swanboard.db import connect, tables
+from tutils import create_test_dir
 
 
 class TestConnectDB:

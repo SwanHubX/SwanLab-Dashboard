@@ -8,12 +8,6 @@ r"""
     颜色处理工具
 """
 
-import sys
-import re
-from typing import Callable, Tuple
-import threading
-import time
-
 light_colors = [
     "#528d59",  # 绿色
     "#587ad2",  # 蓝色

@@ -7,9 +7,11 @@ r"""
 @Description:
     中间表，namespace 和 chart，设计排序和排序可变
 """
-from ..model import SwanModel
-from peewee import CharField, IntegerField, ForeignKeyField, TextField, IntegrityError, Check, fn, DatabaseProxy
+
+from peewee import CharField, Check, DatabaseProxy, ForeignKeyField, IntegerField, IntegrityError, TextField, fn
+
 from ..error import ExistedError, ForeignChartNotExistedError, ForeignNameNotExistedError
+from ..model import SwanModel
 from .charts import Chart
 from .namespaces import Namespace
 

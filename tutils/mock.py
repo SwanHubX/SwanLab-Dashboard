@@ -7,13 +7,16 @@ r"""
 @Description:
     单元测试中的数据模拟mock函数
 """
-from nanoid import generate
-from swanboard.db import Project, Experiment, Tag, Chart, Namespace, Source, Display
-from swanlab.env import create_time
-from swanboard.utils import generate_color
-from .env import TEST_PATH
+
 import os
 
+from nanoid import generate
+from swanlab.env import create_time
+
+from swanboard.db import Experiment, Project, Tag
+from swanboard.utils import generate_color
+
+from .env import TEST_PATH
 
 DEFAULT_PROJECT_ID = 1
 
@@ -122,4 +125,4 @@ def mock_tag(experiment_id: int):
         time,  # create_time
         time,  # update_time
     )
-    wrapper = Tag.raw(raw_sql, *params).execute()
+    Tag.raw(raw_sql, *params).execute()

@@ -7,8 +7,10 @@ r"""
 @Description:
     服务部分基础配置
 """
-import os
+
 import mimetypes
+import os
+
 from swanboard.utils import get_swanlog_dir
 
 """

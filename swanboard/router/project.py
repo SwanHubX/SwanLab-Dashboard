@@ -1,18 +1,18 @@
 from fastapi import APIRouter, Request
 
 from ..controller.project import (
+    # 默认项目id
+    DEFAULT_PROJECT_ID,
+    # 删除项目
+    delete_project,
+    # 获取多实验对比图表
+    get_project_charts,
     # 列出实验列表
     get_project_info,
     # 获取项目总结信息
     get_project_summary,
     # 修改项目信息
     update_project_info,
-    # 删除项目
-    delete_project,
-    # 获取多实验对比图表
-    get_project_charts,
-    # 默认项目id
-    DEFAULT_PROJECT_ID,
 )
 
 router = APIRouter()

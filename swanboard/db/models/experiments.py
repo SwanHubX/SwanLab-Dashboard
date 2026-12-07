@@ -7,22 +7,25 @@ r"""
 @Description:
     实验数据表
 """
-import os.path
 
-from ..model import SwanModel
+import os.path
+import shutil
+
 from peewee import (
-    ForeignKeyField,
     CharField,
-    IntegerField,
-    TextField,
-    IntegrityError,
     Check,
     DatabaseProxy,
+    ForeignKeyField,
+    IntegerField,
+    IntegrityError,
+    TextField,
 )
+
+from swanboard.utils import create_time, get_package_version, get_swanlog_dir
+
+from ..error import ExistedError, ForeignProNotExistedError, NotExistedError
+from ..model import SwanModel
 from .projects import Project
-from ..error import ExistedError, NotExistedError, ForeignProNotExistedError
-from swanboard.utils import generate_color, get_swanlog_dir, get_package_version, create_time
-import shutil
 
 
 # 定义模型类
@@ -182,7 +185,7 @@ class Experiment(SwanModel):
     def get(cls, *args, **kwargs) -> "Experiment":
         try:
             return super().get(*args, **kwargs)
-        except:
+        except Exception:
             raise NotExistedError("Experiment does not exist: {}".format(kwargs))
 
     def update_status(self, status: int):

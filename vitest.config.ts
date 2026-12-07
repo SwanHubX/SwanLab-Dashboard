@@ -1,11 +1,16 @@
 import { defineConfig } from 'vitest/config'
+import json5Plugin from 'vite-plugin-json5'
 import path from 'path'
 
 export default defineConfig({
-  test: {
-    globals: true,
+  plugins: [json5Plugin()],
+  resolve: {
     alias: {
-      '@swanlab-vue': path.resolve(__dirname, 'vue/src')
+      '@swanlab-vue': path.resolve(import.meta.dirname, 'vue/src')
     }
+  },
+  test: {
+    environment: 'happy-dom',
+    globals: true
   }
 })

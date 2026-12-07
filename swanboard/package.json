@@ -1,6 +1,6 @@
 {
     "name": "swanboard",
-    "version": "0.1.10b0",
+    "version": "0.2.0dev",
     "description": "Dashboard for Swanlab",
     "python": "true"
 }

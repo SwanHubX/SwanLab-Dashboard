@@ -7,8 +7,10 @@ r"""
 @Description:
     测试初始化函数
 """
-from tutils import create_test_dir
+
 import os
+
+from tutils import create_test_dir
 
 
 def test_create_test_dir():

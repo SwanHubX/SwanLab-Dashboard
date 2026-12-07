@@ -7,8 +7,10 @@ r"""
 @Description:
     测试共用函数，主要是一些解析函数
 """
-from fastapi.responses import JSONResponse
+
 import json
+
+from fastapi.responses import JSONResponse
 
 
 def parse_json(res: JSONResponse):

@@ -7,20 +7,21 @@ r"""
 @Description:
     测试项目数据表模型
 """
-from tutils import mock_project
-from swanboard.db import Project
+
 import nanoid
+
+from swanboard.db import Project
+from tutils import mock_project
 
 
 class TestProject:
-
     def test_init(self):
         """测试初始化一个默认项目，如果项目已存在则跳过"""
         name = nanoid.generate(size=10)
         p = Project.init(name)
         project = Project.filter(Project.id == p.id).first()
         assert project.name == name
-        assert project.sum == None
+        assert project.sum is None
         assert project.charts == 0
         assert project.pinned_opened == 1
         assert project.hidden_opened == 0

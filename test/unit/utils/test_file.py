@@ -7,6 +7,7 @@ r"""
 @Description:
     测试文件格式函数
 """
+
 import pytest
 from nanoid import generate
 

@@ -1,17 +1,20 @@
 """
 工具函数，用于提供一些常用的工具函数，与项目本身无关，在项目任何文件中都可以使用
 """
+
+import datetime
 import os
 
-from .font import generate_color, COLOR_LIST
-from .file import check_exp_name_format, check_desc_format
+from .file import check_desc_format, check_exp_name_format
+from .font import COLOR_LIST, generate_color
 from .log import swanlog
 from .package import get_package_version
-import datetime
+
 
 def utc_time() -> datetime.datetime:
     """获取当前时间(UTC时区)"""
     return datetime.datetime.now(datetime.timezone.utc)
+
 
 def create_time() -> str:
     """获取当前时间的iso字符串(UTC时区)"""

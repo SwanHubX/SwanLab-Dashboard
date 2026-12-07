@@ -9,40 +9,36 @@ r"""
 """
 
 import os
-import ujson
 import shutil
-from fastapi import Request
-from swanboard.utils import check_desc_format, get_swanlog_dir, COLOR_LIST, swanlog
+
+import ujson
 import yaml
-from typing import List
+from fastapi import Request
+
+from swanboard.utils import COLOR_LIST, check_desc_format, get_swanlog_dir, swanlog
+
+# 数据表模型
+from ..db import (
+    Experiment,
+    Project,
+    Tag,
+)
 from ..db.utils.chart import transform_to_multi_exp_charts
-from .db import NotExistedError
-from .utils import get_proj_charts
 
 # 自定义响应
 from ..module.resp import (
-    SUCCESS_200,
-    DATA_ERROR_500,
     CONFLICT_409,
-    NOT_FOUND_404,
+    DATA_ERROR_500,
+    SUCCESS_200,
 )
 
 # 功能性函数
 from ..settings import (
-    get_tag_dir,
-    get_exp_dir,
     get_config_path,
+    get_exp_dir,
+    get_tag_dir,
 )
-
-# 数据表模型
-from ..db import (
-    Project,
-    Experiment,
-    Tag,
-    Chart,
-    Namespace,
-)
-from .utils import get_tag_files, LOGS_CONFIGS
+from .utils import LOGS_CONFIGS, get_proj_charts, get_tag_files
 
 # 将查询结果对象转为列表
 __to_list = Project.search2list
@@ -123,7 +119,7 @@ def get_project_summary(project_id: int = DEFAULT_PROJECT_ID) -> dict:
             "id": experiment.id,
             "name": experiment.name,
             "run_id": experiment.run_id,
-            "tags": [{"name": tag["name"], "sort": tag["sort"]} for tag in __to_list(experiment.tags)],
+            "tags": [{"name": tag["name"], "folder": tag["folder"]} for tag in __to_list(experiment.tags)],
         }
         for experiment in experiments
     ]
@@ -152,8 +148,8 @@ def get_project_summary(project_id: int = DEFAULT_PROJECT_ID) -> dict:
         # 第二层为 tag 层，在实验目录下遍历所有 tag，若存在则获取最后一次提交的值
         experiment_summaries = {}
         for tag in expr["tags"]:
-            # tag 结构：{ name: tag_name, sort: tag_sort }，其中 sort 同时为 tag 文件夹名
-            tag_path = get_tag_dir(expr["run_id"], str(tag["sort"]))
+            # tag 结构：{ name: tag_name, folder: tag_folder }，folder 即 tag 文件夹名
+            tag_path = get_tag_dir(expr["run_id"], str(tag["folder"]))
             if not os.path.exists(tag_path):
                 experiment_summaries[tag["name"]] = "TypeError"
                 continue

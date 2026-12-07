@@ -1,35 +1,32 @@
 from rich.console import Console
 from rich.text import Text
 
-
 __all__ = ["swanlog"]
 
 
-
 class SwanKitLogger:
-
     def __init__(self, name=__name__.lower(), level: str = "info", file=None):
         self.console = Console(file=file)
         self.__config = {
             "debug": (
                 10,
-                Text(name, style='grey54 bold', no_wrap=True) + Text(':', style="default"),
+                Text(name, style="grey54 bold", no_wrap=True) + Text(":", style="default"),
             ),
             "info": (
                 20,
-                Text(name, style='blue bold', no_wrap=True) + Text(':', style="default"),
+                Text(name, style="blue bold", no_wrap=True) + Text(":", style="default"),
             ),
             "warning": (
                 30,
-                Text(name, style='yellow bold', no_wrap=True) + Text(':', style="default"),
+                Text(name, style="yellow bold", no_wrap=True) + Text(":", style="default"),
             ),
             "error": (
                 40,
-                Text(name, style='red bold', no_wrap=True) + Text(':', style="default"),
+                Text(name, style="red bold", no_wrap=True) + Text(":", style="default"),
             ),
             "critical": (
                 50,
-                Text(name, style='red, bold', no_wrap=True) + Text(':', style="default"),
+                Text(name, style="red, bold", no_wrap=True) + Text(":", style="default"),
             ),
         }
         self.__can_log = True
@@ -82,7 +79,7 @@ class SwanKitLogger:
             if level < self.__level:
                 return
             # 处理 sep 参数，即使设置了 sep='' ，前缀后也会有一个空格
-            if kwargs.get("sep") == '':
+            if kwargs.get("sep") == "":
                 prefix += " "
             self.console.print(prefix, *args, **kwargs)
 

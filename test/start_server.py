@@ -1,8 +1,10 @@
 import os
+
 import uvicorn
+from rich.text import Text
+
 from swanboard.app import app
 from swanboard.db import connect
-from rich.text import Text
 
 path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "swanlog")
 connect(path=path)

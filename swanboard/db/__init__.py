@@ -7,7 +7,10 @@ r"""
 @Description:
     数据库模型模块，在设计上应该在data模块或者server模块被初始化完毕后导入
     导入之前必须确保文件路径存在，否则会报错
+
+注意：导入顺序受循环依赖约束，必须先导入 models，再导入 db_connect。
 """
+
 from .models import (
     Project,
     Experiment,

@@ -8,7 +8,7 @@
         @click="(e) => handleClickInput(e, open)"
         @change="handleInputChange"
         @keydown.enter="handleInputChange"
-      />
+      >
     </template>
     <template #pop>
       <div class="px-4">

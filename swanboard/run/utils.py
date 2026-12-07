@@ -7,10 +7,11 @@ r"""
 @Description:
     启动服务相关的工具函数
 """
-from typing import MutableMapping, Optional
-import psutil
-import socket
+
 import re
+import socket
+
+import psutil
 from rich.text import Text
 
 # ---------------------------------- 格式检查 ----------------------------------

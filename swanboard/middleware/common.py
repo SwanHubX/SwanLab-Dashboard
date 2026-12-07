@@ -8,12 +8,16 @@ r"""
     常规中间件
 """
 
+import time
+
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-import time
-from ..module.resp import UNEXPECTED_ERROR_500, PARAMS_ERROR_422
-from swanboard.utils import swanlog as swl, get_package_version
+
+from swanboard.utils import get_package_version
+from swanboard.utils import swanlog as swl
+
+from ..module.resp import PARAMS_ERROR_422, UNEXPECTED_ERROR_500
 from ..settings import ASSETS, INDEX  # 响应路径
 
 version = get_package_version()

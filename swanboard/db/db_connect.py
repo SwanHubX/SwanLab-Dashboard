@@ -7,10 +7,13 @@ r"""
 @Description:
     数据库连接模块
 """
+
 import os
+
 from peewee import SqliteDatabase
-from .table_config import tables, Tag
+
 from .migrate import compat_tag_key
+from .table_config import Tag, tables
 
 db_path = None
 """
