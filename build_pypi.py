@@ -15,9 +15,9 @@ import json
 # 如果node_modules文件夹存在则不运行npm install
 if not os.path.exists("node_modules"):
     # 安装依赖
-    subprocess.run("npm install", shell=True)
+    subprocess.run("pnpm install --frozen-lockfile", shell=True)
 # 构建node项目
-subprocess.run("npm run build.release", shell=True)
+subprocess.run("pnpm run build.release", shell=True)
 # 如果dist文件夹存在则删除
 if os.path.exists("dist"):
     shutil.rmtree("dist")
@@ -31,6 +31,7 @@ with open("swanboard/package.json", "r+") as f:
     p["version"] = version
     f.seek(0)
     json.dump(p, f, indent=4)
+    f.write("\n")
     f.truncate()
 
 # 构建python项目

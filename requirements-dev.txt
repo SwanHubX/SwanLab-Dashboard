@@ -1,6 +1,11 @@
-# mock experiments
-numpy
-
+# test
+pytest>=8.0
+nanoid>=2.0
+# 仅 test/unit/utils/test_package.py 的 pkg_resources 还在用；迁移到 importlib.metadata 后可删
+setuptools
 
 # build
 build
+ruff>=0.15.4
+
+# test/ 与 tutils/ 仍 import swanlab.env；当前 SDK 已移除该模块，pytest 需先清理这处旧引用

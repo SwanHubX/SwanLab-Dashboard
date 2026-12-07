@@ -13,7 +13,7 @@ name = "swanboard" # 项目名称
 dynamic = ["version", "dependencies", "readme"] # 动态配置版本，依赖，可选依赖，readme
 description = "Dashboard for SwanLab." # 项目描述
 license = "Apache-2.0" # 项目许可证
-requires-python = ">=3.8" # python版本要求，我们只维护python3.8以上版本
+requires-python = ">=3.9" # python版本要求，我们只维护python3.9以上版本
 authors = [# 项目作者
     { name = "Cunyue", email = "team@swanhub.co" },
     { name = "Feudalman", email = "team@swanhub.co" }
@@ -29,11 +29,12 @@ classifiers = [# 项目分类
     'Operating System :: OS Independent',
     'Programming Language :: Python :: 3',
     'Programming Language :: Python :: 3 :: Only',
-    'Programming Language :: Python :: 3.8',
     'Programming Language :: Python :: 3.9',
     'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
     'Topic :: Scientific/Engineering',
     'Topic :: Scientific/Engineering :: Artificial Intelligence',
     'Topic :: Scientific/Engineering :: Visualization',
@@ -79,7 +80,7 @@ include = ["swanboard/**/*.py"]  # 检查的文件
 exclude = []  # 排除的文件
 
 [tool.ruff]  # 代码风格检查
-target-version = "py37"
+target-version = "py39"
 extend-select = ["B", "C", "I", "N", "SIM", "UP"]
 ignore = [
     "C901", # function is too complex (TODO: un-ignore this)

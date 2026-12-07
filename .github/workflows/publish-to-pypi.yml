@@ -16,20 +16,26 @@ jobs:
       - name: Set Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.11"
 
       - name: Checkout Version
         run: |
           echo "VERSION=$(echo $GITHUB_REF | sed -n 's/refs\/tags\/v//p')" >> $GITHUB_ENV
 
+      - name: Set pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
       - name: Set Nodejs
         uses: actions/setup-node@v4
         with:
-          node-version: 18.15.0
+          node-version: 24.22.1
+          cache: pnpm
 
       - name: Install Dependencies
         run: |
-          npm install
+          pnpm install --frozen-lockfile
           pip install -r requirements.txt
           pip install build
           pip install twine
@@ -40,7 +46,7 @@ jobs:
           TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
 
         run: |
-          npm run build.release
+          pnpm run build.release
           python build_pypi.py
           python -m twine upload dist/*
 

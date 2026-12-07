@@ -123,7 +123,7 @@ def get_project_summary(project_id: int = DEFAULT_PROJECT_ID) -> dict:
             "id": experiment.id,
             "name": experiment.name,
             "run_id": experiment.run_id,
-            "tags": [{"name": tag["name"], "sort": tag["sort"]} for tag in __to_list(experiment.tags)],
+            "tags": [{"name": tag["name"], "folder": tag["folder"]} for tag in __to_list(experiment.tags)],
         }
         for experiment in experiments
     ]
@@ -152,8 +152,8 @@ def get_project_summary(project_id: int = DEFAULT_PROJECT_ID) -> dict:
         # 第二层为 tag 层，在实验目录下遍历所有 tag，若存在则获取最后一次提交的值
         experiment_summaries = {}
         for tag in expr["tags"]:
-            # tag 结构：{ name: tag_name, sort: tag_sort }，其中 sort 同时为 tag 文件夹名
-            tag_path = get_tag_dir(expr["run_id"], str(tag["sort"]))
+            # tag 结构：{ name: tag_name, folder: tag_folder }，folder 即 tag 文件夹名
+            tag_path = get_tag_dir(expr["run_id"], str(tag["folder"]))
             if not os.path.exists(tag_path):
                 experiment_summaries[tag["name"]] = "TypeError"
                 continue
