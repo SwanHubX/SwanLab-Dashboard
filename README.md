@@ -5,6 +5,9 @@
 
 # SwanLab-Dashboard
 
+> 新开发者请先阅读 [开发入门指南](docs/getting-started.md)。
+
+
 SwanLab - 训练可视化服务
 
 该仓库用于维护SwanLab训练可视化服务的相关代码和文档，包含前后端。
