@@ -7,9 +7,11 @@ r"""
 @Description:
     实验图标表
 """
-from ..model import SwanModel
-from peewee import CharField, IntegerField, ForeignKeyField, TextField, IntegrityError, Check, DatabaseProxy, fn
+
+from peewee import CharField, Check, DatabaseProxy, ForeignKeyField, IntegerField, IntegrityError, TextField, fn
+
 from ..error import ExistedError, ForeignExpNotExistedError, ForeignProNotExistedError
+from ..model import SwanModel
 from .experiments import Experiment
 from .projects import Project
 

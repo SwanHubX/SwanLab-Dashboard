@@ -7,14 +7,15 @@ r"""
 @Description:
     数据库表格配置
 """
+
 from .models import (
-    Project,
-    Experiment,
-    Tag,
     Chart,
-    Namespace,
-    Source,
     Display,
+    Experiment,
+    Namespace,
+    Project,
+    Source,
+    Tag,
 )
 
 tables = [Project, Experiment, Tag, Chart, Namespace, Source, Display]

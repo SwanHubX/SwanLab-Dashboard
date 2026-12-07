@@ -7,17 +7,20 @@ r"""
 @Description:
     测试兼容性迁移脚本
 """
-from swanboard.db.migrate import compat_tag_key
+
+import os
+from urllib.parse import quote
+
+import nanoid
 from peewee import SqliteDatabase
-from tutils import create_test_dir, mock_experiment
+from swanlab.env import create_time
+
 from swanboard.db import (
     Project,
     Tag,
 )
-from swanlab.env import create_time
-from urllib.parse import quote
-import os
-import nanoid
+from swanboard.db.migrate import compat_tag_key
+from tutils import create_test_dir, mock_experiment
 
 
 def init_db(db_path: str):
@@ -52,11 +55,10 @@ def mock_tag_data(experiment_id: int, name: str):
         time,  # create_time
         time,  # update_time
     )
-    wrapper = Tag.raw(raw_sql, *params).execute()
+    Tag.raw(raw_sql, *params).execute()
 
 
 class TestMigrateForTag:
-
     def test_compat_tag_key(self):
         db_path = create_test_dir("test_migrate")
         # 重新初始化一个数据库，其中 tag 表没有 folder 字段

@@ -11,11 +11,13 @@ r"""
     我们约定前端通过一个相对路径获取媒体数据，这个路径相对于当前watch的文件夹
 """
 
-from ..settings import get_media_dir
+import os
+
 from fastapi import APIRouter
 from fastapi.responses import FileResponse
+
 from ..db import Experiment, Tag
-import os
+from ..settings import get_media_dir
 
 router = APIRouter()
 

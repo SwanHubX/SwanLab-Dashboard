@@ -7,9 +7,11 @@ r"""
 @Description:
     实验 tag 表
 """
-from ..model import SwanModel
-from peewee import ForeignKeyField, CharField, TextField, IntegerField, IntegrityError, DatabaseProxy, fn
+
+from peewee import CharField, DatabaseProxy, ForeignKeyField, IntegerField, IntegrityError, TextField, fn
+
 from ..error import ExistedError, ForeignExpNotExistedError
+from ..model import SwanModel
 from .experiments import Experiment
 
 

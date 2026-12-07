@@ -2,7 +2,6 @@ from swanboard.utils.font import *
 
 
 class TestGenerateColor:
-
     def test_generate_color(self):
         # 测试边界情况
         assert generate_color(1) == (COLOR_LIST["light"][0], COLOR_LIST["dark"][0])

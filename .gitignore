@@ -15,8 +15,9 @@ tutils/package.mock.json
 # playground
 playground/
 
-# Jetbrains
+# Jetbrains / editors
 .idea/
+.vscode/
 .DS_Store
 
 # python

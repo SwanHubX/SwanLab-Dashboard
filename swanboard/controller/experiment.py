@@ -9,37 +9,39 @@ r"""
 """
 
 import os
-import ujson
 import shutil
 from datetime import datetime
-from ..module.resp import SUCCESS_200, DATA_ERROR_500, NOT_FOUND_404
+
+import ujson
+import yaml
 from fastapi import Request
-from urllib.parse import quote
+
+from swanboard.utils import create_time, swanlog
+
+from ..module.resp import DATA_ERROR_500, NOT_FOUND_404, SUCCESS_200
 from ..settings import (
-    get_logs_dir,
-    get_exp_dir,
     get_config_path,
     get_console_dir,
+    get_exp_dir,
+    get_logs_dir,
     get_meta_path,
     get_requirements_path,
 )
-import yaml
-from swanboard.utils import swanlog, create_time
 from .db import (
-    Project,
-    Experiment,
     Chart,
+    Experiment,
+    NotExistedError,
+    Project,
     Tag,
     connect,
-    NotExistedError,
 )
 from .utils import (
-    get_exp_charts,
-    clear_field,
-    read_tag_data,
-    get_tag_files,
     LOGS_CONFIGS,
+    clear_field,
+    get_exp_charts,
+    get_tag_files,
     lttb,
+    read_tag_data,
 )
 
 __to_list = Experiment.search2list

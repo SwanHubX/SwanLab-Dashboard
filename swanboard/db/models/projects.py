@@ -7,9 +7,12 @@ r"""
 @Description:
     项目表，对应于0.1.5之前版本中的 project.json
 """
-from peewee import CharField, IntegerField, DatabaseProxy
-from ..model import SwanModel
+
+from peewee import CharField, DatabaseProxy, IntegerField
+
 from swanboard.utils import get_package_version
+
+from ..model import SwanModel
 
 
 class Project(SwanModel):

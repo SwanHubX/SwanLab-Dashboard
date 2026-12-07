@@ -7,10 +7,12 @@ r"""
 @Description:
     测试基础数据表模型
 """
+
 import pytest
-from tutils import mock_project
+
 from swanboard.db import Project
 from swanboard.db.model import SwanModel
+from tutils import mock_project
 
 
 class TestSwanModel:

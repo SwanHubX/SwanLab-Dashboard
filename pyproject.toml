@@ -61,6 +61,7 @@ dev = [
     "nanoid>=2.0",
     "setuptools", # 仅 test/unit/utils/test_package.py 的 pkg_resources 还在用
     "ruff>=0.15.4",
+    "basedpyright>=1.39.5",
 ]
 
 [tool.hatch.version] # 动态设置项目版本
@@ -89,33 +90,85 @@ include = [
 [tool.hatch.build.targets.wheel]
 packages = ["swanboard"]  # 指定项目包名
 
-[tool.pyright]  # 静态类型检查
-include = ["swanboard/**/*.py"]  # 检查的文件
-exclude = []  # 排除的文件
-
-[tool.ruff]  # 代码风格检查
-target-version = "py39"
-extend-select = ["B", "C", "I", "N", "SIM", "UP"]
-ignore = [
-    "C901", # function is too complex (TODO: un-ignore this)
-    "B023", # function definition in loop (TODO: un-ignore this)
-    "B008", # function call in argument defaults
-    "B017", # pytest.raises considered evil
-    "B028", # explicit stacklevel for warnings
-    "E501", # from scripts/lint_backend.sh
-    "SIM105", # contextlib.suppress (has a performance cost)
-    "SIM117", # multiple nested with blocks (doesn't look good with gr.Row etc)
-    "UP007", # use X | Y for type annotations (TODO: can be enabled once Pydantic plays nice with them)
-    "UP006", # use `list` instead of `List` for type annotations (fails for 3.8)
+[tool.basedpyright]  # 静态类型检查（同时提供 LSP）
+pythonVersion = "3.9"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "basic"
+include = ["swanboard"]
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.venv",
+    "**/.ruff_cache",
+    "**/.pytest_cache",
+    "**/.mypy_cache",
+    "**/dist",
+    "**/build",
+    "**/*.egg-info",
 ]
-exclude = []
+extraPaths = ["."]
+# 现有代码的历史类型问题先降级为 warning，后续逐步收紧
+reportArgumentType = "warning"
+reportReturnType = "warning"
+reportGeneralTypeIssues = "warning"
+reportCallIssue = "warning"
+reportAttributeAccessIssue = "warning"
+reportRedeclaration = "warning"
+
+[tool.ruff]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pycache__",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+line-length = 120
+indent-width = 4
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"swanboard/db/__init__.py" = ["I001"]
+"tutils/**" = ["F403", "F405"]
+"test/**" = ["F403", "F405"]
+"swanboard/app.py" = ["E402"]
+"swanboard/controller/db.py" = ["F403"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
 
 # 可以在此处指定一些环境变量
 [tool.pytest.ini_options]
-
-
-
-
-# black配置，与构建无关
-[tool.black]
-line-length = 120

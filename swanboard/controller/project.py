@@ -9,40 +9,36 @@ r"""
 """
 
 import os
-import ujson
 import shutil
-from fastapi import Request
-from swanboard.utils import check_desc_format, get_swanlog_dir, COLOR_LIST, swanlog
+
+import ujson
 import yaml
-from typing import List
+from fastapi import Request
+
+from swanboard.utils import COLOR_LIST, check_desc_format, get_swanlog_dir, swanlog
+
+# 数据表模型
+from ..db import (
+    Experiment,
+    Project,
+    Tag,
+)
 from ..db.utils.chart import transform_to_multi_exp_charts
-from .db import NotExistedError
-from .utils import get_proj_charts
 
 # 自定义响应
 from ..module.resp import (
-    SUCCESS_200,
-    DATA_ERROR_500,
     CONFLICT_409,
-    NOT_FOUND_404,
+    DATA_ERROR_500,
+    SUCCESS_200,
 )
 
 # 功能性函数
 from ..settings import (
-    get_tag_dir,
-    get_exp_dir,
     get_config_path,
+    get_exp_dir,
+    get_tag_dir,
 )
-
-# 数据表模型
-from ..db import (
-    Project,
-    Experiment,
-    Tag,
-    Chart,
-    Namespace,
-)
-from .utils import get_tag_files, LOGS_CONFIGS
+from .utils import LOGS_CONFIGS, get_proj_charts, get_tag_files
 
 # 将查询结果对象转为列表
 __to_list = Project.search2list

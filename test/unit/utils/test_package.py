@@ -1,9 +1,9 @@
-from swanboard.utils.package import get_package_version
 import pkg_resources
+
+from swanboard.utils.package import get_package_version
 
 
 class TestGetPackageVersion:
-
     def test_get_package_version_installed(self, monkeypatch):
         """测试 swanlab 包已安装的情况"""
 

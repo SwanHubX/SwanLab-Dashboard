@@ -7,14 +7,16 @@ r"""
 @Description:
     综合服务 api
 """
+
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+
 from .middleware.common import (
-    resp_base,
-    resp_static,
     catch_error,
     log_print,
+    resp_base,
     resp_params,
+    resp_static,
 )
 
 # 响应路径
@@ -79,13 +81,13 @@ async def _(*args, **kwargs):
 # ---------------------------------- 在此处注册相关路由 ----------------------------------
 
 # 导入数据相关的路由
-from .router.experiment import router as experiment
-from .router.project import router as project
-from .router.namespace import router as namespace
 from .router.chart import router as chart
+from .router.experiment import router as experiment
 
 # 媒体文件路由，允许前端获取其他产生的媒体文件
 from .router.media import router as media
+from .router.namespace import router as namespace
+from .router.project import router as project
 
 # 使用配置列表，统一导入
 prefix = "/api/v1"

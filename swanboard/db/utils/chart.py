@@ -10,19 +10,19 @@ r"""
 """
 
 from peewee import fn
-from ..models import (
-    Project,
-    Namespace,
-    Tag,
-    Source,
-    Chart,
-    Display,
-)
 
 from ..db_connect import connect
 from ..error import (
-    NotExistedError,
     ChartTypeError,
+    NotExistedError,
+)
+from ..models import (
+    Chart,
+    Display,
+    Namespace,
+    Project,
+    Source,
+    Tag,
 )
 
 

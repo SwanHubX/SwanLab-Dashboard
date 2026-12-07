@@ -1,11 +1,9 @@
-from fastapi import APIRouter
-from ..module.resp import PARAMS_ERROR_422
+from fastapi import APIRouter, Request
 
 from ..controller.chart import (
     update_charts_status,
 )
-from fastapi import Request
-from urllib.parse import quote
+from ..module.resp import PARAMS_ERROR_422
 
 router = APIRouter()
 

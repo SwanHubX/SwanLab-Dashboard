@@ -1,8 +1,10 @@
-import shutil
 import os
+import shutil
+
+from swanboard.db import connect
+
 from .env import *
 from .parse import *
-from swanboard.db import connect
 
 
 def clear():

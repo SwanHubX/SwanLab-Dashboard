@@ -1,32 +1,30 @@
-from fastapi import APIRouter
-from ..module.resp import PARAMS_ERROR_422
+from fastapi import APIRouter, Request
 
 from ..controller.experiment import (
+    # 修改实验可见性
+    change_experiment_visibility,
+    # 删除实验
+    delete_experiment,
     # 获取实验信息
     get_experiment_info,
-    # 获取 tag 信息
-    get_tag_data,
+    # 获取实验依赖
+    get_experiment_requirements,
     # 获取实验状态
     get_experiment_status,
     # 获取实验的总结数据
     get_experiment_summary,
-    # 获取实验最近日志
-    get_recent_logs,
     # 获取实验图标
     get_experimet_charts,
-    # 更改实验信息
-    update_experiment_info,
-    # 删除实验
-    delete_experiment,
+    # 获取实验最近日志
+    get_recent_logs,
+    # 获取 tag 信息
+    get_tag_data,
     # 停止实验
     stop_experiment,
-    # 获取实验依赖
-    get_experiment_requirements,
-    # 修改实验可见性
-    change_experiment_visibility,
+    # 更改实验信息
+    update_experiment_info,
 )
-from fastapi import Request
-from urllib.parse import quote
+from ..module.resp import PARAMS_ERROR_422
 
 router = APIRouter()
 

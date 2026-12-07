@@ -7,6 +7,7 @@ r"""
 @Description:
     包相关的工具函数
 """
+
 from importlib.metadata import version
 
 
@@ -25,7 +26,7 @@ def get_package_version() -> str:
     """
     # 获取已安装包的版本
     try:
-        v = version('swanlab')
-        return v if v else 'unknown'
+        v = version("swanlab")
+        return v if v else "unknown"
     except Exception as e:  # noqa
-        return 'unknown'
+        return "unknown"

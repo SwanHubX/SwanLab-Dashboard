@@ -7,9 +7,11 @@ r"""
 @Description:
     实验表格命名空间：一个实验/项目下可以有多个命名空间
 """
+
+from peewee import CharField, Check, DatabaseProxy, ForeignKeyField, IntegerField, IntegrityError, TextField, fn
+
+from ..error import ExistedError, ForeignExpNotExistedError, ForeignProNotExistedError
 from ..model import SwanModel
-from peewee import CharField, IntegerField, ForeignKeyField, TextField, IntegrityError, Check, fn, DatabaseProxy
-from ..error import ExistedError, ForeignProNotExistedError, ForeignExpNotExistedError
 from .experiments import Experiment
 from .projects import Project
 
@@ -138,7 +140,6 @@ class Namespace(SwanModel):
         elif sort >= 0:
             # 如果指定了sort，那么将会把其他sort大于等于指定值的命名空间索引+1
             if experiment_id is not None:
-
                 cls.update(sort=cls.sort + 1).where(
                     cls.experiment_id == experiment_id,
                     cls.name != name,

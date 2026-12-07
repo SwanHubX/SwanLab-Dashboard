@@ -7,16 +7,18 @@ r"""
 @Description:
     测试实验数据表模型
 """
-import pytest
-import nanoid
+
 import os
-from tutils import mock_project, mock_experiment, mock_folder_with_run_id
+
+import nanoid
+import pytest
+
 from swanboard.db import Experiment
 from swanboard.db.error import ExistedError, NotExistedError
+from tutils import mock_experiment, mock_folder_with_run_id, mock_project
 
 
 class TestExperiment:
-
     @pytest.fixture(scope="class", autouse=True)
     def setup(self):
         """在测试实验之前，需要一个默认项目"""
@@ -36,7 +38,7 @@ class TestExperiment:
         """实验名重复"""
         name = nanoid.generate(size=10)
         run_id = nanoid.generate(size=10)
-        e = Experiment.create(name=name, run_id=run_id)
+        Experiment.create(name=name, run_id=run_id)
         with pytest.raises(ExistedError):
             Experiment.create(name=name, run_id=nanoid.generate(size=10))
 
@@ -44,7 +46,7 @@ class TestExperiment:
         """实验run_id重复"""
         name = nanoid.generate(size=10)
         run_id = nanoid.generate(size=10)
-        e = Experiment.create(name=name, run_id=run_id)
+        Experiment.create(name=name, run_id=run_id)
         with pytest.raises(ExistedError):
             Experiment.create(name=nanoid.generate(size=10), run_id=run_id)
 

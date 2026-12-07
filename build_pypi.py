@@ -7,10 +7,11 @@ r"""
 @Description:
     打包前端，并构建pypi包
 """
-import subprocess
-import shutil
-import os
+
 import json
+import os
+import shutil
+import subprocess
 
 # 如果node_modules文件夹存在则不运行pnpm install
 if not os.path.exists("node_modules"):
