@@ -37,19 +37,16 @@ jobs:
           node-version: 24.22.1
           cache: pnpm
 
-      - name: Install Dependencies
-        run: |
-          pnpm install --frozen-lockfile
-          uv sync --frozen --no-install-project
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Build and Publish
         env:
-          TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
 
         run: |
-          uv run --no-sync python build_pypi.py
-          uvx twine upload dist/*
+          python3 build_pypi.py
+          uv publish
 
       - run: cp dist/*.whl .
 
