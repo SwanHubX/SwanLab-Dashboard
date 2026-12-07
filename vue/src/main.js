@@ -3,6 +3,7 @@ import App from './App.vue'
 import { createPinia } from 'pinia'
 import { i18n } from './i18n'
 import router from './router'
+import './tailwind.css'
 import './style.scss'
 // 設置 pinia
 const pinia = createPinia()

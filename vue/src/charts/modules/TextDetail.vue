@@ -10,7 +10,7 @@
     <div class="p-4 min-h-[20vh] max-h-[55vh] overflow-y-auto border rounded bg-default">
       <p v-for="text in data.text.split('\n')" :key="text">
         <span v-if="text != ''">{{ text }}</span>
-        <br v-else />
+        <br v-else>
       </p>
     </div>
   </div>

@@ -19,11 +19,22 @@
   height: 56px;
   display: block;
   margin: 30px auto;
-  background-image: linear-gradient(#333 50px, transparent 0), linear-gradient(#333 50px, transparent 0),
+  background-image:
+    linear-gradient(#333 50px, transparent 0), linear-gradient(#333 50px, transparent 0),
     linear-gradient(#333 50px, transparent 0), linear-gradient(#333 50px, transparent 0),
     radial-gradient(circle 14px, #333 100%, transparent 0);
-  background-size: 48px 15px, 15px 35px, 15px 35px, 25px 15px, 28px 28px;
-  background-position: 25px 5px, 58px 20px, 25px 17px, 2px 37px, 76px 0px;
+  background-size:
+    48px 15px,
+    15px 35px,
+    15px 35px,
+    25px 15px,
+    28px 28px;
+  background-position:
+    25px 5px,
+    58px 20px,
+    25px 17px,
+    2px 37px,
+    76px 0px;
   background-repeat: no-repeat;
   position: relative;
   transform: rotate(-45deg);
@@ -41,9 +52,13 @@
   left: -45px;
   top: -10px;
   background-repeat: no-repeat;
-  background-image: linear-gradient(#333 64px, transparent 0), linear-gradient(#333 66px, transparent 0),
+  background-image:
+    linear-gradient(#333 64px, transparent 0), linear-gradient(#333 66px, transparent 0),
     radial-gradient(circle 4px, #333 100%, transparent 0);
-  background-size: 40px 1px, 1px 40px, 8px 8px;
+  background-size:
+    40px 1px,
+    1px 40px,
+    8px 8px;
   background-position: center center;
   box-sizing: border-box;
   animation: rotation 0.3s linear infinite;

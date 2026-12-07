@@ -20,7 +20,7 @@
         ref="inputRef"
         @keydown.enter="handleChange"
         @blur="handleChange"
-      />
+      >
       <div class="w-3 flex-shrink-0 flex-col flex absolute right-1">
         <SLIcon icon="down" class="w-full h-3 -rotate-180 -mb-1" @click="handleClickUp" />
         <SLIcon icon="down" class="w-full aspect-square" @click="handleClickDown" />

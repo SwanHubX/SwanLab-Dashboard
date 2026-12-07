@@ -8,7 +8,7 @@
     <!-- <p>{{ max }}</p> -->
     <!-- 输入框 -->
     <div class="flex items-center relative">
-      <input type="number" :value="_modelValue" ref="input" @keyup.enter="handleChange" @blur="handleChange" />
+      <input type="number" :value="_modelValue" ref="input" @keyup.enter="handleChange" @blur="handleChange">
       <div class="w-3 flex-shrink-0 flex-col flex absolute right-1">
         <SLIcon icon="down" class="w-full h-3 -rotate-180 -mb-1" @click="handleClickUp" />
         <SLIcon icon="down" class="w-full aspect-square" @click="handleClickDown" />

@@ -4,6 +4,9 @@ import Components from 'unplugin-vue-components/vite'
 import json5Plugin from 'vite-plugin-json5'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
+
+const tailwindEntry = path.resolve(import.meta.dirname, 'vue/src/tailwind.css').replaceAll('\\', '/')
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, path.resolve(process.cwd(), 'vue'))
@@ -24,10 +27,7 @@ export default defineConfig(({ mode }) => {
       // 自动化导入
       AutoImport({
         imports: ['vue', 'vue-router'],
-        dts: 'auto-imports.d.ts',
-        eslintrc: {
-          enabled: true
-        }
+        dts: 'auto-imports.d.ts'
       }),
       // 自动导入组件，自定义组件库
       Components({
@@ -40,10 +40,17 @@ export default defineConfig(({ mode }) => {
       })
     ],
     root: 'vue',
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `@reference "${tailwindEntry}";\n`
+        }
+      }
+    },
     // 重定向
     resolve: {
       alias: {
-        '@swanlab-vue': path.resolve(__dirname, 'vue/src')
+        '@swanlab-vue': path.resolve(import.meta.dirname, 'vue/src')
       }
     },
     // 标明编译后存放的位置

@@ -86,8 +86,9 @@
           v-if="isMulti"
           :turn-by-arrow="isZoom"
           vertical-arrow
-        /></div
-    ></SLModal>
+        />
+      </div></SLModal
+    >
   </template>
 </template>
 

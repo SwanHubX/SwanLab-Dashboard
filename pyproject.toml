@@ -2,7 +2,6 @@
 [build-system]  # 指定构建系统与一些依赖
 requires = [
     "hatchling",
-    "hatch-requirements-txt",
     "hatch-fancy-pypi-readme>=22.5.0",
 ]
 build-backend = "hatchling.build"
@@ -10,13 +9,23 @@ build-backend = "hatchling.build"
 
 [project]
 name = "swanboard" # 项目名称
-dynamic = ["version", "dependencies", "readme"] # 动态配置版本，依赖，可选依赖，readme
+dynamic = ["version", "readme"] # 动态配置版本，readme
 description = "Dashboard for SwanLab." # 项目描述
 license = "Apache-2.0" # 项目许可证
 requires-python = ">=3.9" # python版本要求，我们只维护python3.9以上版本
+dependencies = [
+    "fastapi>=0.128.8",
+    "uvicorn>=0.39.0",
+    "peewee>=3.19.0,<4.0.0",
+    "ujson",
+    "psutil>=5.0.0",
+    "pyyaml>=6.0.3",
+    "rich>=13.6.0",
+]
 authors = [# 项目作者
-    { name = "Cunyue", email = "team@swanhub.co" },
-    { name = "Feudalman", email = "team@swanhub.co" }
+    { name = "Cunyue", email = "kang.li@emotionmachine.cn" },
+    { name = "Feudalman", email = "zirui.cai@emotionmachine.cn" },
+    { name = "CaddiesNew", email = "shaobo.niu@emotionmachine.cn" },
 ]
 keywords = [# 项目关键词
     "machine learning",
@@ -45,12 +54,18 @@ classifiers = [# 项目分类
 "Source" = "https://github.com/SwanHubX/SwanLab-Dashboard"
 "Bug Reports" = "https://github.com/SwanHubX/SwanLab-Dashboard/issues"
 
+[dependency-groups]
+# test/ 与 tutils/ 仍 import swanlab.env；当前 SDK 已移除该模块，pytest 需先清理这处旧引用
+dev = [
+    "pytest>=8.0",
+    "nanoid>=2.0",
+    "setuptools", # 仅 test/unit/utils/test_package.py 的 pkg_resources 还在用
+    "ruff>=0.15.4",
+]
+
 [tool.hatch.version] # 动态设置项目版本
 path = "swanboard/package.json"  # package.json文件，从中获取版本号
 pattern = ".*\"version\":\\s*\"(?P<version>[^\"]+)\""
-
-[tool.hatch.metadata.hooks.requirements_txt] # 动态设置依赖
-files = ["requirements.txt"]
 
 [tool.hatch.metadata.hooks.fancy-pypi-readme]  # 动态设置readme
 content-type = "text/markdown"
@@ -68,7 +83,6 @@ include = [
     "/swanboard",
     "/test", # 包含一些测试脚本，确保测试成功
     "/README.md", # 包含readme
-    "/requirements.txt", # 包含依赖
     "/package.json", # 包含前端的package.json文件
 ]
 

@@ -13,10 +13,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set Python
-        uses: actions/setup-python@v5
+      - name: Set uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.11"
+          version: "0.13.13"
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install 3.11
 
       - name: Checkout Version
         run: |
@@ -36,9 +40,7 @@ jobs:
       - name: Install Dependencies
         run: |
           pnpm install --frozen-lockfile
-          pip install -r requirements.txt
-          pip install build
-          pip install twine
+          uv sync --frozen --no-install-project
 
       - name: Build and Publish
         env:
@@ -46,9 +48,8 @@ jobs:
           TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
 
         run: |
-          pnpm run build.release
-          python build_pypi.py
-          python -m twine upload dist/*
+          uv run --no-sync python build_pypi.py
+          uvx twine upload dist/*
 
       - run: cp dist/*.whl .
 

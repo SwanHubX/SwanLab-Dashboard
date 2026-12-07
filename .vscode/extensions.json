@@ -4,10 +4,8 @@
      * 前端相关插件
      */
     "Vue.volar",
-    "esbenp.prettier-vscode",
+    "biomejs.biome",
     "bradlc.vscode-tailwindcss",
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode",
     "lokalise.i18n-ally",
     "mrmlnc.vscode-json5",
     /**

@@ -12,7 +12,7 @@ import shutil
 import os
 import json
 
-# 如果node_modules文件夹存在则不运行npm install
+# 如果node_modules文件夹存在则不运行pnpm install
 if not os.path.exists("node_modules"):
     # 安装依赖
     subprocess.run("pnpm install --frozen-lockfile", shell=True)
@@ -35,4 +35,4 @@ with open("swanboard/package.json", "r+") as f:
     f.truncate()
 
 # 构建python项目
-subprocess.run("python -m build", shell=True)
+subprocess.run("uv build", shell=True)

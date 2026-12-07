@@ -4,11 +4,13 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [json5Plugin()],
+  resolve: {
+    alias: {
+      '@swanlab-vue': path.resolve(import.meta.dirname, 'vue/src')
+    }
+  },
   test: {
     environment: 'happy-dom',
-    globals: true,
-    alias: {
-      '@swanlab-vue': path.resolve(__dirname, 'vue/src')
-    }
+    globals: true
   }
 })

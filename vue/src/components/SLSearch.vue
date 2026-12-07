@@ -8,7 +8,7 @@
       :placeholder="placeholder"
       @input="input"
       @keydown.enter="$emit('search', value)"
-    />
+    >
   </div>
 </template>
 

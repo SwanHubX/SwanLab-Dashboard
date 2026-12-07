@@ -25,15 +25,14 @@
     ".env.mock": "Tune"
   },
 
-  /** 前端代码格式化部分，eslint和prettier */
+  /** 前端代码格式化部分，biome */
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
   },
   // 每次保存的时候自动格式化
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "eslint.format.enable": true,
-  "eslint.validate": ["javascript", "javascriptreact", "vue", "typescript", "typescriptreact"],
+  "editor.defaultFormatter": "biomejs.biome",
   /** 后端代码格式化部分，python格式化 */
   "[python]": {
     "editor.defaultFormatter": "ms-python.black-formatter",

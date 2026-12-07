@@ -167,7 +167,7 @@
         <SLIcon icon="down" class="icon rotate-90" @click="handleSingleChange({ key: 'ArrowLeft' })"></SLIcon>
         <!-- 当前图片 -->
         <div class="relative mx-5 select-none">
-          <img :src="imagesData[signleZoomFilename].url" class="w-full" />
+          <img :src="imagesData[signleZoomFilename].url" class="w-full">
           <DownloadButton class="image-download-button" @click.stop="download(signleZoomFilename)" />
         </div>
         <!-- 下一张图片 -->

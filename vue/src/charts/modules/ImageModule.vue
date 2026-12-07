@@ -6,7 +6,7 @@
     </div>
     <div class="image-container" @click="$emit('zoom', filename, index)">
       <div class="relative">
-        <img :src="imagesData" />
+        <img :src="imagesData">
         <DownloadButton class="image-download-button" @click.stop="$emit('download', filename)" />
       </div>
     </div>

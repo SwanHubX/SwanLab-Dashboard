@@ -6,12 +6,7 @@
     <div class="flex gap-5 px-5 py-6 md:flex-row flex-col">
       <div class="param">
         <span>{{ $t('chart.charts.share.download.png.name') }}:</span>
-        <input
-          type="text"
-          class="w-40 text-sm border px-2 py-1 rounded ml-2"
-          :placeholder="placeholder"
-          v-model="name"
-        />
+        <input type="text" class="w-40 text-sm border px-2 py-1 rounded ml-2" :placeholder="placeholder" v-model="name">
       </div>
       <div class="param">
         <span>{{ $t('chart.charts.share.download.png.width') }}:</span>

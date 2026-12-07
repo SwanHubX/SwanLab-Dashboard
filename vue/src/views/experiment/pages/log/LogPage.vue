@@ -24,7 +24,9 @@
               class="w-8 text-right flex-shrink-0 text-dimmest select-none"
               :class="{ 'text-negative-default': line.error }"
               :style="{ width: indexWidth }"
-              >{{ line.index }}</span
+              >{{
+                line.index
+              }}</span
             >
             <!-- 正常日志 -->
             <div v-if="!line.error">
